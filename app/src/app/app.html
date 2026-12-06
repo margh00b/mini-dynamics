@@ -1,0 +1,85 @@
+<main class="console">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <h1>Mini .dynamics</h1>
+        <span class="subtitle">Array Telemetry &amp; Splay Control</span>
+      </div>
+    </div>
+
+    <div class="status-pill" [class.online]="connected$ | async">
+      <span class="pulse-dot"></span>
+      <span data-testid="status">
+        {{ (connected$ | async) ? 'Connected' : 'Reconnecting...' }}
+      </span>
+    </div>
+  </header>
+
+  @if (cabinets$ | async; as cabinets) {
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Cabinet</th>
+            <th>Splay Angle</th>
+            <th>DSP Temp</th>
+            <th>Telemetry</th>
+            <th>Target Angle (0–10°)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of cabinets; track c.id) {
+            <tr data-testid="row" [class.row-stale]="c.stale">
+              <td class="cab-id">{{ c.id.toUpperCase() }}</td>
+              <td class="mono value" [attr.data-testid]="'angle-' + c.id">
+                {{ c.angle | number: '1.1-1' }}<span class="unit">°</span>
+              </td>
+              <td class="mono value">
+                {{ c.temp | number: '1.1-1' }}<span class="unit">°C</span>
+              </td>
+              <td>
+                @if (c.stale) {
+                  <span class="badge stale">STALE</span>
+                } @else {
+                  <span class="badge live">LIVE</span>
+                }
+              </td>
+              <td class="control-cell">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="10"
+                    placeholder="0.0"
+                    [attr.data-testid]="'input-' + c.id"
+                    [(ngModel)]="inputs[c.id]"
+                    (keyup.enter)="setAngle(c.id)"
+                  />
+                  <button
+                    type="button"
+                    [attr.data-testid]="'set-' + c.id"
+                    (click)="setAngle(c.id)"
+                  >
+                    Set
+                  </button>
+                </div>
+                @if (errors[c.id]) {
+                  <div class="error" [attr.data-testid]="'error-' + c.id">
+                    {{ errors[c.id] }}
+                  </div>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <div class="spinner"></div>
+      <p>Waiting for telemetry stream on port 5000...</p>
+    </div>
+  }
+</main>
