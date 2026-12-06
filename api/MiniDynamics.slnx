@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MiniDynamics.Api/MiniDynamics.Api.csproj" />
+  <Project Path="MiniDynamics.Tests/MiniDynamics.Tests.csproj" />
+</Solution>
