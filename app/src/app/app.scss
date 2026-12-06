@@ -28,7 +28,7 @@
   margin: 0 auto;
 }
 
-/* Header */
+
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -65,7 +65,7 @@
   }
 }
 
-/* Connection Status Pill */
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -97,7 +97,7 @@
   }
 }
 
-/* Table Card */
+
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -158,7 +158,6 @@ td {
   letter-spacing: 0.04em;
 }
 
-/* Tabular numbers prevent row jitter when values update 4x/sec */
 .mono {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
@@ -172,7 +171,7 @@ td {
   }
 }
 
-/* Badges */
+
 .badge {
   display: inline-block;
   padding: 0.22rem 0.65rem;
@@ -194,7 +193,7 @@ td {
   }
 }
 
-/* Input & Action Controls */
+
 .input-group {
   display: flex;
   align-items: center;
@@ -246,7 +245,7 @@ button {
   font-weight: 500;
 }
 
-/* Waiting State */
+
 .empty-state {
   background: var(--bg-card);
   border: 1px dashed var(--border);
