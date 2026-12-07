@@ -1,0 +1,42 @@
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseDotNet@2
+    displayName: Install .NET 8
+    inputs:
+      packageType: sdk
+      version: 8.x
+
+  - task: NodeTool@0
+    displayName: Install Node 20
+    inputs:
+      versionSpec: 20.x
+
+  - task: UsePythonVersion@0
+    displayName: Install Python 3.11
+    inputs:
+      versionSpec: "3.11"
+
+  - script: dotnet test api
+    displayName: .NET unit tests
+
+  - script: npm ci
+    workingDirectory: app
+    displayName: Install app dependencies
+
+  - script: npm test -- --ci
+    workingDirectory: app
+    displayName: Jest unit tests
+
+  - script: |
+      python sim/cabinet_sim.py &
+      dotnet run --project api/DynamicsLite.Api &
+      cd app
+      npm start &
+      npx wait-on http-get://localhost:5000/cabinets http-get://localhost:4200 --timeout 120000
+      npx cypress run
+    displayName: Cypress E2E against the simulator
