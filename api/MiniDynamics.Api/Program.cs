@@ -11,11 +11,12 @@ p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
 var app = builder.Build();
 app.UseCors();
 app.UseWebSockets();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+
 app.MapGet("/cabinets", (TelemetryStore store) => store.Latest);
-app.MapGet("/stats", (TelemetryStore store) => new
-{
-    dropped = store.Dropped
-});
+app.MapGet("/stats", (TelemetryStore store) => new StatsResponse(store.Dropped));
 app.MapPut("/cabinets/{id}/angle", async (string id, AngleRequest body, CabinetCommandService service, CancellationToken ct) =>
 {
     var outcome = await service.SetAngleAsync(id, body.Angle, ct);
@@ -59,4 +60,5 @@ app.Map("/ws/telemetry", async (HttpContext ctx, TelemetryStore store) =>
         store.Unsubscribe(subscriptionId);
     }
 });
-app.Run("http://localhost:5000");
+var port = Environment.GetEnvironmentVariable("PORT") ?? "5000";
+app.Run($"http://0.0.0.0:{port}");

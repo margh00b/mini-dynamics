@@ -4,7 +4,8 @@ public enum CommandOutcome { Ok, InvalidAngle, TransportError }
 
 public interface ICabinetTransport
 {
-Task<CommandResult> SetAngleAsync(string id, decimal angle, 
-CancellationToken ct);
+    Task<CommandResult> SetAngleAsync(string id, decimal angle,
+    CancellationToken ct);
 }
 public record AngleRequest(decimal Angle);
+public record StatsResponse(long Dropped);
